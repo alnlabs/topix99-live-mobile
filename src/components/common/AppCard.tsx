@@ -1,5 +1,6 @@
 import React from 'react';
 import { StyleSheet, View, ViewStyle, TouchableOpacity } from 'react-native';
+import Theme from '../../theme/Theme';
 
 interface AppCardProps {
   children: React.ReactNode;
@@ -13,7 +14,7 @@ const AppCard: React.FC<AppCardProps> = ({
   children,
   style,
   onPress,
-  padding = 16,
+  padding = Theme.SPACING.lg,
   elevated = true,
 }) => {
   const Container = onPress ? TouchableOpacity : View;
@@ -36,18 +37,14 @@ const AppCard: React.FC<AppCardProps> = ({
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#fff',
-    borderRadius: 16,
+    backgroundColor: Theme.COLORS.white,
+    borderRadius: Theme.RADII.lg,
     width: '100%',
     borderWidth: 1,
-    borderColor: '#f0f0f0',
+    borderColor: Theme.COLORS.border,
   },
   elevated: {
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.05,
-    shadowRadius: 10,
-    elevation: 3,
+    ...Theme.SHADOWS.small,
   },
 });
 

@@ -4,6 +4,8 @@ import Typography from '../components/Typography';
 import { launchImageLibrary } from 'react-native-image-picker';
 import GetLocation from 'react-native-get-location';
 import { EnrichedTextInput, EnrichedTextInputInstance } from 'react-native-enriched';
+import { usePermissionStore } from '../store/permissionStore';
+import { RESULTS, openSettings } from 'react-native-permissions';
 
 const CATEGORIES = [
   'Road Issue', 'Water Problem', 'Power Cut', 'Emergency',
@@ -17,11 +19,25 @@ const CreatePostScreen = ({ navigation }: any) => {
   const [image, setImage] = useState<any>(null);
   const [location, setLocation] = useState<any>(null);
   const enrichedRef = useRef<EnrichedTextInputInstance>(null);
+  const { requestPermission } = usePermissionStore();
 
   const handleImagePicker = async () => {
-    const result = await launchImageLibrary({ mediaType: 'photo', quality: 0.8 });
-    if (result.assets && result.assets.length > 0) {
-      setImage(result.assets[0]);
+    const status = await requestPermission('photoLibrary');
+
+    if (status === RESULTS.GRANTED || status === RESULTS.LIMITED) {
+      const result = await launchImageLibrary({ mediaType: 'photo', quality: 0.8 });
+      if (result.assets && result.assets.length > 0) {
+        setImage(result.assets[0]);
+      }
+    } else if (status === RESULTS.BLOCKED) {
+      Alert.alert(
+        'Permission Required',
+        'Gallery access is needed to upload photos. Please enable it in Settings.',
+        [
+          { text: 'Cancel', style: 'cancel' },
+          { text: 'Settings', onPress: () => openSettings() }
+        ]
+      );
     }
   };
 
@@ -33,7 +49,7 @@ const CreatePostScreen = ({ navigation }: any) => {
       });
       setLocation(loc);
       Alert.alert('Location Detected', `Lat: ${loc.latitude.toFixed(4)}, Lng: ${loc.longitude.toFixed(4)}`);
-    } catch (error) {
+    } catch {
       Alert.alert('Error', 'Could not detect location. Please check permissions.');
     }
   };

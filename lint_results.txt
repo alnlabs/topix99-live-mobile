@@ -1,0 +1,72 @@
+
+> Topix99Live@0.0.1 lint
+> eslint .
+
+
+/Users/nageshwarreddy/Documents/personal/projects/topix99-live-mobile/src/components/PermissionGate.tsx
+  77:38   warning  Inline style: { fontSize: 24 }        react-native/no-inline-styles
+  98:124  warning  Inline style: { fontWeight: 'bold' }  react-native/no-inline-styles
+
+/Users/nageshwarreddy/Documents/personal/projects/topix99-live-mobile/src/components/common/AppList.tsx
+  48:20  warning  Inline style: { flex: 1 }  react-native/no-inline-styles
+
+/Users/nageshwarreddy/Documents/personal/projects/topix99-live-mobile/src/components/common/AppVideo.tsx
+  64:34  warning  Inline style: { fontSize: 32 }  react-native/no-inline-styles
+
+/Users/nageshwarreddy/Documents/personal/projects/topix99-live-mobile/src/navigation/AppNavigator.tsx
+   45:23  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “MainTabs” and pass data as props. If you want to allow component creation in props, set allowAsProps option to true  react/no-unstable-nested-components
+   57:25  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “MainTabs” and pass data as props. If you want to allow component creation in props, set allowAsProps option to true  react/no-unstable-nested-components
+   69:23  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “MainTabs” and pass data as props. If you want to allow component creation in props, set allowAsProps option to true  react/no-unstable-nested-components
+   81:25  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “MainTabs” and pass data as props. If you want to allow component creation in props, set allowAsProps option to true  react/no-unstable-nested-components
+   93:23  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “MainTabs” and pass data as props. If you want to allow component creation in props, set allowAsProps option to true  react/no-unstable-nested-components
+  103:9   error    'isAuthenticated' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                   @typescript-eslint/no-unused-vars
+
+/Users/nageshwarreddy/Documents/personal/projects/topix99-live-mobile/src/screens/AdminDashboardScreen.tsx
+  28:63  warning  Inline style: { marginTop: 4 }       react-native/no-inline-styles
+  33:69  warning  Inline style: { fontWeight: '600' }  react-native/no-inline-styles
+  36:69  warning  Inline style: { fontWeight: '600' }  react-native/no-inline-styles
+
+/Users/nageshwarreddy/Documents/personal/projects/topix99-live-mobile/src/screens/CreatePostScreen.tsx
+   83:43  warning  Inline style: { fontWeight: 'bold' }               react-native/no-inline-styles
+  120:32  warning  Inline style: { fontWeight: 'bold' }               react-native/no-inline-styles
+  126:32  warning  Inline style: { fontStyle: 'italic' }              react-native/no-inline-styles
+  132:32  warning  Inline style: { textDecorationLine: 'underline' }  react-native/no-inline-styles
+
+/Users/nageshwarreddy/Documents/personal/projects/topix99-live-mobile/src/screens/ExploreScreen.tsx
+   34:26   warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ExploreScreen” and pass data as props. If you want to allow component creation in props, set allowAsProps option to true  react/no-unstable-nested-components
+   41:26   warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ExploreScreen” and pass data as props. If you want to allow component creation in props, set allowAsProps option to true  react/no-unstable-nested-components
+   61:8    error    React Hook useLayoutEffect has a missing dependency: 'handleLocationPress'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                react-hooks/exhaustive-deps
+  102:102  warning  Inline style: { marginLeft: 4 }                                                                                                                                                                                                                                                                                                                                                                                             react-native/no-inline-styles
+  115:102  warning  Inline style: { marginLeft: 4 }                                                                                                                                                                                                                                                                                                                                                                                             react-native/no-inline-styles
+
+/Users/nageshwarreddy/Documents/personal/projects/topix99-live-mobile/src/screens/FeedScreen.tsx
+   61:20  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “FeedScreen” and pass data as props. If you want to allow component creation in props, set allowAsProps option to true  react/no-unstable-nested-components
+   68:20  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “FeedScreen” and pass data as props. If you want to allow component creation in props, set allowAsProps option to true  react/no-unstable-nested-components
+  120:6   error    React Hook useLayoutEffect has missing dependencies: 'handleFollowToggle' and 'handleLocationPress'. Either include them or remove the dependency array                                                                                                                                                                                                                                                                  react-hooks/exhaustive-deps
+  133:48  warning  Inline style: { marginTop: 12 }                                                                                                                                                                                                                                                                                                                                                                                          react-native/no-inline-styles
+  162:42  warning  Inline style: { fontWeight: 'bold' }                                                                                                                                                                                                                                                                                                                                                                                     react-native/no-inline-styles
+
+/Users/nageshwarreddy/Documents/personal/projects/topix99-live-mobile/src/screens/LoginScreen.tsx
+  30:34  warning  Inline style: { marginTop: 10, backgroundColor: '#333' }  react-native/no-inline-styles
+
+/Users/nageshwarreddy/Documents/personal/projects/topix99-live-mobile/src/screens/NewsScreen.tsx
+   52:30  error    'isError' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                             @typescript-eslint/no-unused-vars
+   65:26  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “NewsScreen” and pass data as props. If you want to allow component creation in props, set allowAsProps option to true  react/no-unstable-nested-components
+   72:26  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “NewsScreen” and pass data as props. If you want to allow component creation in props, set allowAsProps option to true  react/no-unstable-nested-components
+  100:8   error    React Hook useLayoutEffect has a missing dependency: 'handleLocationPress'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                             react-hooks/exhaustive-deps
+  106:54  warning  Inline style: { marginTop: 12 }                                                                                                                                                                                                                                                                                                                                                                                          react-native/no-inline-styles
+  208:57  warning  Inline style: { marginBottom: 8 }                                                                                                                                                                                                                                                                                                                                                                                        react-native/no-inline-styles
+
+/Users/nageshwarreddy/Documents/personal/projects/topix99-live-mobile/src/screens/NotificationScreen.tsx
+  16:20  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “NotificationScreen” and pass data as props. If you want to allow component creation in props, set allowAsProps option to true  react/no-unstable-nested-components
+
+/Users/nageshwarreddy/Documents/personal/projects/topix99-live-mobile/src/screens/ProfileScreen.tsx
+  31:20  warning  Do not define components during render. React will see a new component type on every render and destroy the entire subtree’s DOM nodes and state (https://reactjs.org/docs/reconciliation.html#elements-of-different-types). Instead, move this component definition out of the parent component “ProfileScreen” and pass data as props. If you want to allow component creation in props, set allowAsProps option to true  react/no-unstable-nested-components
+
+/Users/nageshwarreddy/Documents/personal/projects/topix99-live-mobile/src/screens/SettingsScreen.tsx
+   66:28  warning  Inline style: { fontSize: 12 }  react-native/no-inline-styles
+   85:28  warning  Inline style: { fontSize: 12 }  react-native/no-inline-styles
+  104:28  warning  Inline style: { fontSize: 12 }  react-native/no-inline-styles
+
+✖ 39 problems (5 errors, 34 warnings)
+

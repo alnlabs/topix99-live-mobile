@@ -1,6 +1,6 @@
-import React from 'react';
-import { Text, TextStyle, StyleSheet, TextProps } from 'react-native';
+import { Text, TextStyle, StyleSheet, TextProps, StyleProp } from 'react-native';
 import { EnrichedMarkdownText } from 'react-native-enriched-markdown';
+import Theme from '../theme/Theme';
 
 type TypographyVariant =
   | 'h1'
@@ -13,7 +13,7 @@ type TypographyVariant =
 
 interface TypographyProps extends TextProps {
   variant?: TypographyVariant;
-  style?: TextStyle | TextStyle[];
+  style?: StyleProp<TextStyle>;
   color?: string;
   markdown?: string;
 }
@@ -49,7 +49,7 @@ const Typography: React.FC<TypographyProps> = ({
   const variantStyle = getVariantStyle();
 
   if (markdown) {
-    const flattenedStyle = StyleSheet.flatten([variantStyle, color ? { color } : {}, style]);
+    const flattenedStyle = StyleSheet.flatten([variantStyle, color ? { color } : {}, style]) as TextStyle;
     return (
       <EnrichedMarkdownText
         markdown={markdown}
@@ -77,44 +77,44 @@ const Typography: React.FC<TypographyProps> = ({
 
 const styles = StyleSheet.create({
   h1: {
-    fontFamily: 'Outfit-Regular',
-    fontSize: 32,
-    fontWeight: 'bold',
-    color: '#333',
+    fontFamily: Theme.TYPOGRAPHY.fontFamily.heading,
+    fontSize: Theme.TYPOGRAPHY.size.h1,
+    fontWeight: Theme.TYPOGRAPHY.weight.bold,
+    color: Theme.COLORS.textMain,
   },
   h2: {
-    fontFamily: 'Outfit-Regular',
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: '#333',
+    fontFamily: Theme.TYPOGRAPHY.fontFamily.heading,
+    fontSize: Theme.TYPOGRAPHY.size.h2,
+    fontWeight: Theme.TYPOGRAPHY.weight.bold,
+    color: Theme.COLORS.textMain,
   },
   h3: {
-    fontFamily: 'Outfit-Regular',
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#333',
+    fontFamily: Theme.TYPOGRAPHY.fontFamily.heading,
+    fontSize: Theme.TYPOGRAPHY.size.h3,
+    fontWeight: Theme.TYPOGRAPHY.weight.bold,
+    color: Theme.COLORS.textMain,
   },
   body: {
-    fontFamily: 'Inter_28pt-Regular',
-    fontSize: 16,
-    color: '#444',
+    fontFamily: Theme.TYPOGRAPHY.fontFamily.body,
+    fontSize: Theme.TYPOGRAPHY.size.body,
+    color: Theme.COLORS.gray700,
   },
   bodyBold: {
-    fontFamily: 'Inter_28pt-Regular',
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: '#444',
+    fontFamily: Theme.TYPOGRAPHY.fontFamily.body,
+    fontSize: Theme.TYPOGRAPHY.size.body,
+    fontWeight: Theme.TYPOGRAPHY.weight.bold,
+    color: Theme.COLORS.gray700,
   },
   caption: {
-    fontFamily: 'Inter_28pt-Regular',
-    fontSize: 12,
-    color: '#666',
+    fontFamily: Theme.TYPOGRAPHY.fontFamily.body,
+    fontSize: Theme.TYPOGRAPHY.size.caption,
+    color: Theme.COLORS.textSecondary,
   },
   button: {
-    fontFamily: 'Inter_28pt-Regular',
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#fff',
+    fontFamily: Theme.TYPOGRAPHY.fontFamily.body,
+    fontSize: Theme.TYPOGRAPHY.size.body,
+    fontWeight: Theme.TYPOGRAPHY.weight.medium,
+    color: Theme.COLORS.white,
   },
 });
 

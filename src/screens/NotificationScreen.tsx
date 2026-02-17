@@ -1,12 +1,25 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useLayoutEffect } from 'react';
 import { StyleSheet, View, SafeAreaView, TouchableOpacity } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 import { useNotificationStore, Notification } from '../store/notificationStore';
 import AppList from '../components/common/AppList';
 import AppCard from '../components/common/AppCard';
 import Typography from '../components/Typography';
+import Theme from '../theme/Theme';
 
 const NotificationScreen = () => {
-  const { notifications, markAllAsRead, markAsRead, clearAll } = useNotificationStore();
+  const navigation = useNavigation();
+  const { notifications, markAsRead, clearAll } = useNotificationStore();
+
+  useLayoutEffect(() => {
+    navigation.setOptions({
+      headerRight: () => (
+        <TouchableOpacity onPress={clearAll} style={{ marginRight: Theme.SPACING.lg }}>
+          <Typography variant="caption" color={Theme.COLORS.primary}>Clear All</Typography>
+        </TouchableOpacity>
+      ),
+    });
+  }, [navigation, clearAll]);
 
   useEffect(() => {
     // Optionally mark all as read when opening the screen
@@ -17,41 +30,34 @@ const NotificationScreen = () => {
     <AppCard
       style={[styles.card, !item.isRead && styles.unreadCard] as any}
       onPress={() => markAsRead(item.id)}
-      padding={12}
+      padding={Theme.SPACING.md}
     >
       <View style={styles.cardHeader}>
         <View style={[styles.typeBadge, { backgroundColor: getBadgeColor(item.type) }]}>
-          <Typography variant="caption" color="#fff" style={styles.badgeText}>
+          <Typography variant="caption" color={Theme.COLORS.white} style={styles.badgeText}>
             {item.type.toUpperCase()}
           </Typography>
         </View>
-        <Typography variant="caption" color="#999">
+        <Typography variant="caption" color={Theme.COLORS.textMuted}>
           {new Date(item.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
         </Typography>
       </View>
       <Typography variant="h3" style={styles.notifTitle}>{item.title}</Typography>
-      <Typography variant="body" color="#666">{item.body}</Typography>
+      <Typography variant="body" color={Theme.COLORS.gray600}>{item.body}</Typography>
     </AppCard>
   );
 
   const getBadgeColor = (type: string) => {
     switch (type) {
-      case 'alert': return '#FF3B30';
-      case 'civic': return '#007AFF';
-      case 'community': return '#34C759';
-      default: return '#999';
+      case 'alert': return Theme.COLORS.danger;
+      case 'civic': return Theme.COLORS.primary;
+      case 'community': return Theme.COLORS.success;
+      default: return Theme.COLORS.gray500;
     }
   };
 
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.header}>
-        <Typography variant="h2">Notifications</Typography>
-        <TouchableOpacity onPress={clearAll}>
-          <Typography variant="caption" color="#007AFF">Clear All</Typography>
-        </TouchableOpacity>
-      </View>
-
       <AppList
         data={notifications}
         renderItem={renderItem}
@@ -67,44 +73,35 @@ const NotificationScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f8f9fa',
-  },
-  header: {
-    padding: 20,
-    backgroundColor: '#fff',
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    borderBottomWidth: 1,
-    borderBottomColor: '#f0f0f0',
+    backgroundColor: Theme.COLORS.gray100,
   },
   listContent: {
-    padding: 16,
+    padding: Theme.SPACING.lg,
   },
   card: {
-    marginBottom: 12,
+    marginBottom: Theme.SPACING.md,
   },
   unreadCard: {
     borderLeftWidth: 4,
-    borderLeftColor: '#007AFF',
+    borderLeftColor: Theme.COLORS.primary,
   },
   cardHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 8,
+    marginBottom: Theme.SPACING.sm,
   },
   typeBadge: {
-    paddingHorizontal: 8,
+    paddingHorizontal: Theme.SPACING.sm,
     paddingVertical: 2,
-    borderRadius: 4,
+    borderRadius: Theme.RADII.sm,
   },
   badgeText: {
     fontSize: 10,
-    fontWeight: 'bold',
+    fontWeight: Theme.TYPOGRAPHY.weight.bold,
   },
   notifTitle: {
-    marginBottom: 4,
+    marginBottom: Theme.SPACING.xs,
   },
 });
 

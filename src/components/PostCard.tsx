@@ -4,6 +4,7 @@ import { summarizeContent } from '../services/AIService';
 import Typography from './Typography';
 import { useSubscriptionStore } from '../store/subscriptionStore';
 import { isFeatureEnabled } from '../config/AppConfig';
+import Theme from '../theme/Theme';
 
 interface PostCardProps {
   post: {
@@ -28,7 +29,7 @@ const PostCard = ({ post }: PostCardProps) => {
     try {
       const result = await summarizeContent({ content: post.content });
       setSummary(result);
-    } catch (error) {
+    } catch {
       Alert.alert('Error', 'Failed to summarize content');
     } finally {
       setIsSummarizing(false);
@@ -50,7 +51,7 @@ const PostCard = ({ post }: PostCardProps) => {
           disabled={isSummarizing}
         >
           {isSummarizing ? (
-            <ActivityIndicator size="small" color="#007AFF" />
+            <ActivityIndicator size="small" color={Theme.COLORS.primary} />
           ) : (
             <Typography variant="caption" style={styles.summarizeBtnText}>✨ AI Summarize</Typography>
           )}
@@ -88,77 +89,73 @@ const PostCard = ({ post }: PostCardProps) => {
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#fff',
-    borderRadius: 12,
-    padding: 16,
-    marginBottom: 16,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
+    backgroundColor: Theme.COLORS.white,
+    borderRadius: Theme.RADII.lg,
+    padding: Theme.SPACING.lg,
+    marginBottom: Theme.SPACING.lg,
+    ...Theme.SHADOWS.small,
   },
   category: {
-    color: '#007AFF',
-    marginBottom: 4,
+    color: Theme.COLORS.primary,
+    marginBottom: Theme.SPACING.xs,
     textTransform: 'uppercase',
   },
   title: {
-    color: '#333',
-    marginBottom: 8,
+    color: Theme.COLORS.textMain,
+    marginBottom: Theme.SPACING.sm,
   },
   content: {
-    color: '#666',
+    color: Theme.COLORS.gray600,
     lineHeight: 20,
-    marginBottom: 12,
+    marginBottom: Theme.SPACING.md,
   },
   aiBadge: {
-    color: '#007AFF',
-    fontWeight: 'bold',
+    color: Theme.COLORS.primary,
+    fontWeight: Theme.TYPOGRAPHY.weight.bold,
   },
   summarizeBtn: {
     paddingVertical: 6,
     paddingHorizontal: 12,
-    borderRadius: 6,
-    backgroundColor: '#F0F7FF',
+    borderRadius: Theme.RADII.sm + 2,
+    backgroundColor: Theme.COLORS.primaryLight,
     alignSelf: 'flex-start',
-    marginBottom: 12,
+    marginBottom: Theme.SPACING.md,
     borderWidth: 1,
-    borderColor: '#CCE5FF',
+    borderColor: '#CCE5FF', // A lighter version of primary, can keep or add to theme
   },
   summarizeBtnText: {
-    color: '#007AFF',
-    fontWeight: '600',
+    color: Theme.COLORS.primary,
+    fontWeight: Theme.TYPOGRAPHY.weight.medium,
   },
   footer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     borderTopWidth: 1,
-    borderTopColor: '#f0f0f0',
-    paddingTop: 12,
+    borderTopColor: Theme.COLORS.gray200,
+    paddingTop: Theme.SPACING.md,
   },
   area: {
-    color: '#999',
+    color: Theme.COLORS.textMuted,
   },
   actions: {
     flexDirection: 'row',
   },
   actionButton: {
-    padding: 4,
-    marginLeft: 8,
-    borderRadius: 4,
-    backgroundColor: '#f8f8f8',
+    padding: Theme.SPACING.xs,
+    marginLeft: Theme.SPACING.sm,
+    borderRadius: Theme.RADII.sm,
+    backgroundColor: Theme.COLORS.gray100,
   },
   actionText: {
-    color: '#666',
+    color: Theme.COLORS.gray600,
   },
   bookmarkedBtn: {
-    backgroundColor: '#E3F2FD',
+    backgroundColor: Theme.COLORS.primaryLight,
   },
   bookmarkedText: {
-    color: '#007AFF',
-    fontWeight: 'bold',
+    color: Theme.COLORS.primary,
+    fontWeight: Theme.TYPOGRAPHY.weight.bold,
   },
 });
 

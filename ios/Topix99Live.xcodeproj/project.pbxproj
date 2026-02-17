@@ -14,6 +14,8 @@
 		A86DD4EAC9B646599F282F70 /* Colors.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 88C60BFD7BE84F538B9A7B2D /* Colors.xcassets */; };
 		D7FA719050226F2216EF1DE3 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
 		D858F58CB5B000E0F11BFD82 /* libPods-Topix99Live.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C523B64BA8791178F7AB70FA /* libPods-Topix99Live.a */; };
+		F78FB38BD90947958119A6D8 /* Outfit-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C6389F7400614551A927C7AF /* Outfit-Regular.ttf */; };
+		3C7F43C4E2A945A48D56D645 /* Inter_28pt-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 96FC34291DA14BE4B19F892C /* Inter_28pt-Regular.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -29,6 +31,8 @@
 		CEE6550C3B202AAA7DA7D9B0 /* Pods-Topix99Live.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Topix99Live.release.xcconfig"; path = "Target Support Files/Pods-Topix99Live/Pods-Topix99Live.release.xcconfig"; sourceTree = "<group>"; };
 		E5D7384861C74F7E9A72D584 /* BootSplash.storyboard */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = BootSplash.storyboard; path = Topix99Live/BootSplash.storyboard; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
+		C6389F7400614551A927C7AF /* Outfit-Regular.ttf */ = {isa = PBXFileReference; name = "Outfit-Regular.ttf"; path = "../src/assets/fonts/Outfit/Outfit-Regular.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		96FC34291DA14BE4B19F892C /* Inter_28pt-Regular.ttf */ = {isa = PBXFileReference; name = "Inter_28pt-Regular.ttf"; path = "../src/assets/fonts/Inter/Inter_28pt-Regular.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -81,6 +85,7 @@
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				BBD78D7AC51CEA395F1C20DB /* Pods */,
+				9434F19934C842708B90B321 /* Resources */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -103,6 +108,16 @@
 			);
 			path = Pods;
 			sourceTree = "<group>";
+		};
+		9434F19934C842708B90B321 /* Resources */ = {
+			isa = "PBXGroup";
+			children = (
+				C6389F7400614551A927C7AF /* Outfit-Regular.ttf */,
+				96FC34291DA14BE4B19F892C /* Inter_28pt-Regular.ttf */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+			path = "";
 		};
 /* End PBXGroup section */
 
@@ -169,6 +184,8 @@
 				88619E415D924F3EA96656E9 /* BootSplash.storyboard in Resources */,
 				A86DD4EAC9B646599F282F70 /* Colors.xcassets in Resources */,
 				D7FA719050226F2216EF1DE3 /* PrivacyInfo.xcprivacy in Resources */,
+				F78FB38BD90947958119A6D8 /* Outfit-Regular.ttf in Resources */,
+				3C7F43C4E2A945A48D56D645 /* Inter_28pt-Regular.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

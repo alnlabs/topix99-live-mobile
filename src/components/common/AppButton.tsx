@@ -8,6 +8,7 @@ import {
   TextStyle
 } from 'react-native';
 import Typography from '../Typography';
+import Theme from '../../theme/Theme';
 
 type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'danger' | 'ghost';
 
@@ -59,7 +60,7 @@ const AppButton: React.FC<AppButtonProps> = ({
       disabled={isDisabled}
     >
       {loading ? (
-        <ActivityIndicator color={variant === 'outline' || variant === 'ghost' ? '#007AFF' : '#fff'} />
+        <ActivityIndicator color={variant === 'outline' || variant === 'ghost' ? Theme.COLORS.primary : Theme.COLORS.white} />
       ) : (
         <Typography
           variant="button"
@@ -75,43 +76,43 @@ const AppButton: React.FC<AppButtonProps> = ({
 const styles = StyleSheet.create({
   baseContainer: {
     height: 50,
-    borderRadius: 12,
+    borderRadius: Theme.RADII.lg,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingHorizontal: 20,
+    paddingHorizontal: Theme.SPACING.xl,
     flexDirection: 'row',
   },
   primaryContainer: {
-    backgroundColor: '#007AFF',
+    backgroundColor: Theme.COLORS.primary,
   },
   primaryText: {
-    color: '#fff',
+    color: Theme.COLORS.white,
   },
   secondaryContainer: {
-    backgroundColor: '#333',
+    backgroundColor: Theme.COLORS.secondary,
   },
   secondaryText: {
-    color: '#fff',
+    color: Theme.COLORS.white,
   },
   outlineContainer: {
     backgroundColor: 'transparent',
     borderWidth: 1,
-    borderColor: '#007AFF',
+    borderColor: Theme.COLORS.primary,
   },
   outlineText: {
-    color: '#007AFF',
+    color: Theme.COLORS.primary,
   },
   dangerContainer: {
-    backgroundColor: '#FF3B30',
+    backgroundColor: Theme.COLORS.danger,
   },
   dangerText: {
-    color: '#fff',
+    color: Theme.COLORS.white,
   },
   ghostContainer: {
     backgroundColor: 'transparent',
   },
   ghostText: {
-    color: '#007AFF',
+    color: Theme.COLORS.primary,
   },
   disabledContainer: {
     opacity: 0.5,

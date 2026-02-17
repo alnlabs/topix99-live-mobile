@@ -1,16 +1,31 @@
 import React, { useState } from 'react';
 import { StyleSheet, View, SafeAreaView, ScrollView, Switch } from 'react-native';
+import Ionicons from 'react-native-vector-icons/Ionicons';
 import { useLocationStore } from '../store/locationStore';
 import { useAuthStore } from '../store/authStore';
+import { useNewsStore } from '../store/newsStore';
+import { NewsCategory } from '../api/newsApi';
 import Typography from '../components/Typography';
 import AppCard from '../components/common/AppCard';
 import AppButton from '../components/common/AppButton';
+import Theme from '../theme/Theme';
 
 const TOPICS = ['Civic Issues', 'Local News', 'Events', 'Business Offers', 'Emergency Alerts'];
 
+const NEWS_CATEGORIES: { key: NewsCategory; label: string }[] = [
+  { key: 'general', label: 'General' },
+  { key: 'business', label: 'Business' },
+  { key: 'technology', label: 'Technology' },
+  { key: 'sports', label: 'Sports' },
+  { key: 'entertainment', label: 'Entertainment' },
+  { key: 'health', label: 'Health' },
+  { key: 'science', label: 'Science' },
+];
+
 const SettingsScreen = () => {
-  const { logout } = useAuthStore();
+  const { logout, isAuthenticated } = useAuthStore();
   const { radius, setRadius } = useLocationStore();
+  const { selectedCategories: newsCategories, toggleCategory: toggleNewsCategory } = useNewsStore();
   const [selectedTopics, setSelectedTopics] = useState(['Civic Issues', 'Local News']);
 
   const [notifConfig, setNotifConfig] = useState({
@@ -32,18 +47,20 @@ const SettingsScreen = () => {
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.scrollContent}>
-        <Typography variant="h2" style={styles.mainTitle}>Settings</Typography>
 
-        <Typography variant="h3" style={styles.sectionTitle}>Feed Preferences</Typography>
+        <View style={styles.sectionHeader}>
+          <Ionicons name="map-outline" size={20} color={Theme.COLORS.primary} />
+          <Typography variant="h3" style={styles.sectionTitle}>Feed Preferences</Typography>
+        </View>
         <AppCard style={styles.card}>
           <Typography variant="bodyBold" style={styles.label}>
-            Discovery Radius: {radius < 1000 ? `${radius}m` : `${radius/1000}km`}
+            Discovery Radius: {radius < 1000 ? `${radius}m` : `${radius / 1000}km`}
           </Typography>
           <View style={styles.radiusRow}>
             {[500, 1000, 3000, 5000].map(r => (
               <AppButton
                 key={r}
-                title={r < 1000 ? `${r}m` : `${r/1000}k`}
+                title={r < 1000 ? `${r}m` : `${r / 1000}k`}
                 variant={radius === r ? 'primary' : 'outline'}
                 style={styles.radiusBtn}
                 textStyle={{ fontSize: 12 }}
@@ -53,7 +70,10 @@ const SettingsScreen = () => {
           </View>
         </AppCard>
 
-        <Typography variant="h3" style={styles.sectionTitle}>Topics of Interest</Typography>
+        <View style={styles.sectionHeader}>
+          <Ionicons name="pricetags-outline" size={20} color={Theme.COLORS.primary} />
+          <Typography variant="h3" style={styles.sectionTitle}>Topics of Interest</Typography>
+        </View>
         <AppCard style={styles.card}>
           <View style={styles.topicContainer}>
             {TOPICS.map(topic => (
@@ -62,48 +82,102 @@ const SettingsScreen = () => {
                 title={topic}
                 variant={selectedTopics.includes(topic) ? 'primary' : 'ghost'}
                 style={[styles.topicChip, selectedTopics.includes(topic) && styles.activeTopicChip] as any}
-                textStyle={{ fontSize: 12, color: selectedTopics.includes(topic) ? '#fff' : '#666' }}
+                textStyle={{ fontSize: 12, color: selectedTopics.includes(topic) ? Theme.COLORS.white : Theme.COLORS.gray600 }}
                 onPress={() => toggleTopic(topic)}
               />
             ))}
           </View>
         </AppCard>
 
-        <Typography variant="h3" style={styles.sectionTitle}>Notifications</Typography>
+        <View style={styles.sectionHeader}>
+          <Ionicons name="newspaper-outline" size={20} color={Theme.COLORS.primary} />
+          <Typography variant="h3" style={styles.sectionTitle}>News Categories</Typography>
+        </View>
         <AppCard style={styles.card}>
+          <View style={styles.topicContainer}>
+            {NEWS_CATEGORIES.map(category => (
+              <AppButton
+                key={category.key}
+                title={category.label}
+                variant={newsCategories.includes(category.key) ? 'primary' : 'ghost'}
+                style={[styles.topicChip, newsCategories.includes(category.key) && styles.activeTopicChip] as any}
+                textStyle={{ fontSize: 12, color: newsCategories.includes(category.key) ? Theme.COLORS.white : Theme.COLORS.gray600 }}
+                onPress={() => toggleNewsCategory(category.key)}
+              />
+            ))}
+          </View>
+        </AppCard>
+
+        <View style={styles.sectionHeader}>
+          <Ionicons name="notifications-outline" size={20} color={Theme.COLORS.primary} />
+          <Typography variant="h3" style={styles.sectionTitle}>Notifications</Typography>
+        </View>
+        <AppCard style={styles.card} padding={0}>
           <View style={styles.settingRow}>
-            <Typography variant="body">Civic Updates</Typography>
+            <View style={styles.settingLabelContainer}>
+              <View style={[styles.iconBox, { backgroundColor: Theme.COLORS.primaryLight }]}>
+                <Ionicons name="megaphone-outline" size={18} color={Theme.COLORS.primary} />
+              </View>
+              <View>
+                <Typography variant="body">Civic Updates</Typography>
+                <Typography variant="caption" color={Theme.COLORS.textMuted}>Local infrastructure and community news</Typography>
+              </View>
+            </View>
             <Switch
               value={notifConfig.civic}
               onValueChange={() => toggleNotif('civic')}
-              trackColor={{ true: '#007AFF' }}
+              trackColor={{ false: Theme.COLORS.gray300, true: Theme.COLORS.primary }}
+              thumbColor={Theme.COLORS.white}
             />
           </View>
+
           <View style={styles.settingRow}>
-            <Typography variant="body">Emergency Alerts</Typography>
+            <View style={styles.settingLabelContainer}>
+              <View style={[styles.iconBox, { backgroundColor: Theme.COLORS.danger + '15' }]}>
+                <Ionicons name="alert-circle-outline" size={18} color={Theme.COLORS.danger} />
+              </View>
+              <View>
+                <Typography variant="body">Emergency Alerts</Typography>
+                <Typography variant="caption" color={Theme.COLORS.textMuted}>Safety warnings and urgent notifications</Typography>
+              </View>
+            </View>
             <Switch
               value={notifConfig.alerts}
               onValueChange={() => toggleNotif('alerts')}
-              trackColor={{ true: '#FF3B30' }}
+              trackColor={{ false: Theme.COLORS.gray300, true: Theme.COLORS.primary }}
+              thumbColor={Theme.COLORS.white}
             />
           </View>
+
           <View style={styles.divider} />
+
           <View style={styles.settingRow}>
-            <Typography variant="body">Community Mentions</Typography>
+            <View style={styles.settingLabelContainer}>
+              <View style={[styles.iconBox, { backgroundColor: Theme.COLORS.success + '15' }]}>
+                <Ionicons name="people-outline" size={18} color={Theme.COLORS.success} />
+              </View>
+              <View>
+                <Typography variant="body">Community Mentions</Typography>
+                <Typography variant="caption" color={Theme.COLORS.textMuted}>Activity on your posts and comments</Typography>
+              </View>
+            </View>
             <Switch
               value={notifConfig.community}
               onValueChange={() => toggleNotif('community')}
-              trackColor={{ true: '#34C759' }}
+              trackColor={{ false: Theme.COLORS.gray300, true: Theme.COLORS.primary }}
+              thumbColor={Theme.COLORS.white}
             />
           </View>
         </AppCard>
 
-        <AppButton
-          title="Logout"
-          variant="danger"
-          style={styles.logoutBtn}
-          onPress={logout}
-        />
+        {isAuthenticated && (
+          <AppButton
+            title="Logout"
+            variant="danger"
+            style={styles.logoutBtn}
+            onPress={logout}
+          />
+        )}
 
         <Typography variant="caption" style={styles.versionText}>Version 1.0.42 (Beta)</Typography>
       </ScrollView>
@@ -114,24 +188,29 @@ const SettingsScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f8f9fa',
+    backgroundColor: Theme.COLORS.gray100,
   },
   scrollContent: {
-    padding: 20,
-    paddingBottom: 40,
+    padding: Theme.SPACING.lg,
+    paddingBottom: Theme.SPACING.xxl,
   },
   mainTitle: {
-    marginBottom: 24,
+    marginBottom: Theme.SPACING.xl,
+  },
+  sectionHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: Theme.SPACING.sm,
+    marginTop: Theme.SPACING.sm,
   },
   sectionTitle: {
-    marginBottom: 12,
-    marginTop: 8,
+    marginLeft: Theme.SPACING.sm,
   },
   card: {
-    marginBottom: 24,
+    marginBottom: Theme.SPACING.xl,
   },
   label: {
-    marginBottom: 16,
+    marginBottom: Theme.SPACING.lg,
   },
   radiusRow: {
     flexDirection: 'row',
@@ -139,46 +218,60 @@ const styles = StyleSheet.create({
   },
   radiusBtn: {
     flex: 1,
-    marginHorizontal: 4,
+    marginHorizontal: Theme.SPACING.xs,
     height: 40,
     paddingHorizontal: 0,
   },
   topicContainer: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    marginHorizontal: -4,
+    marginHorizontal: -Theme.SPACING.xs,
   },
   topicChip: {
     height: 36,
-    marginHorizontal: 4,
-    marginBottom: 8,
-    paddingHorizontal: 12,
-    borderRadius: 18,
+    marginHorizontal: Theme.SPACING.xs,
+    marginBottom: Theme.SPACING.sm,
+    paddingHorizontal: Theme.SPACING.md,
+    borderRadius: Theme.RADII.round,
     borderWidth: 1,
-    borderColor: '#eee',
+    borderColor: Theme.COLORS.border,
   },
   activeTopicChip: {
-    borderColor: '#007AFF',
+    borderColor: Theme.COLORS.primary,
   },
   settingRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingVertical: 12,
+    paddingVertical: Theme.SPACING.lg,
+    paddingHorizontal: Theme.SPACING.lg,
+  },
+  settingLabelContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flex: 1,
+  },
+  iconBox: {
+    width: 36,
+    height: 36,
+    borderRadius: Theme.RADII.md,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: Theme.SPACING.md,
   },
   divider: {
     height: 1,
-    backgroundColor: '#f0f0f0',
-    marginVertical: 4,
+    backgroundColor: Theme.COLORS.gray200,
   },
   logoutBtn: {
-    marginTop: 16,
+    marginTop: Theme.SPACING.lg,
   },
   versionText: {
     textAlign: 'center',
-    marginTop: 24,
-    color: '#999',
+    marginTop: Theme.SPACING.xl,
+    color: Theme.COLORS.textMuted,
   },
 });
+
 
 export default SettingsScreen;

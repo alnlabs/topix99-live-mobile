@@ -21,7 +21,12 @@ const getNativePermission = (type: AppPermissionType) => {
     switch (type) {
       case 'location': return PERMISSIONS.ANDROID.ACCESS_FINE_LOCATION;
       case 'camera': return PERMISSIONS.ANDROID.CAMERA;
-      case 'photoLibrary': return PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE;
+      case 'photoLibrary':
+        // Android 13 (API 33) and above
+        if (Number(Platform.Version) >= 33) {
+          return PERMISSIONS.ANDROID.READ_MEDIA_IMAGES;
+        }
+        return PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE;
     }
   }
 };

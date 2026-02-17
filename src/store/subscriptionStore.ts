@@ -1,12 +1,13 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
-const { MMKV } = require('react-native-mmkv');
-const mmkvStorage = new MMKV();
+import { createMMKV } from 'react-native-mmkv';
+
+const mmkvStorage = createMMKV();
 
 const zustandStorage = {
   setItem: (name: string, value: string) => mmkvStorage.set(name, value),
   getItem: (name: string) => mmkvStorage.getString(name) ?? null,
-  removeItem: (name: string) => mmkvStorage.delete(name),
+  removeItem: (name: string) => (mmkvStorage as any).delete(name),
 };
 
 export interface FollowedArea {

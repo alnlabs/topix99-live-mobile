@@ -1,4 +1,4 @@
-import { StyleSheet, View, SafeAreaView, ScrollView, TouchableOpacity, FlatList } from 'react-native';
+import { StyleSheet, View, SafeAreaView, ScrollView, TouchableOpacity } from 'react-native';
 import Typography from '../components/Typography';
 
 const MOCK_REPORTS = [

@@ -1,5 +1,6 @@
-import { StyleSheet, View, Image, TouchableOpacity } from 'react-native';
+import { StyleSheet, View, TouchableOpacity } from 'react-native';
 import Typography from './Typography';
+import Theme from '../theme/Theme';
 
 const AdCard = () => {
   return (
@@ -11,7 +12,7 @@ const AdCard = () => {
           <Typography variant="h3" style={styles.brand}>Local Bakers Co.</Typography>
           <Typography variant="caption" style={styles.tagline}>Fresh bread delivered to your doorstep in Jubilee Hills!</Typography>
           <TouchableOpacity style={styles.cta}>
-            <Typography variant="caption" color="#fff" style={{ fontWeight: 'bold' }}>Order Now</Typography>
+            <Typography variant="caption" color={Theme.COLORS.white} style={{ fontWeight: Theme.TYPOGRAPHY.weight.bold }}>Order Now</Typography>
           </TouchableOpacity>
         </View>
       </View>
@@ -21,18 +22,18 @@ const AdCard = () => {
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#fffbe6',
-    borderRadius: 8,
-    padding: 12,
-    marginBottom: 16,
+    backgroundColor: '#fffbe6', // Soft ad background, can keep or add to theme
+    borderRadius: Theme.RADII.md,
+    padding: Theme.SPACING.md,
+    marginBottom: Theme.SPACING.lg,
     borderWidth: 1,
     borderColor: '#ffe58f',
   },
   adLabel: {
     fontSize: 10,
     color: '#856404',
-    fontWeight: 'bold',
-    marginBottom: 8,
+    fontWeight: Theme.TYPOGRAPHY.weight.bold,
+    marginBottom: Theme.SPACING.sm,
     textTransform: 'uppercase',
   },
   content: {
@@ -41,35 +42,35 @@ const styles = StyleSheet.create({
   imagePlaceholder: {
     width: 60,
     height: 60,
-    borderRadius: 4,
+    borderRadius: Theme.RADII.sm,
     backgroundColor: '#ffe58f',
-    marginRight: 12,
+    marginRight: Theme.SPACING.md,
   },
   details: {
     flex: 1,
   },
   brand: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: '#333',
+    fontSize: Theme.TYPOGRAPHY.size.body,
+    fontWeight: Theme.TYPOGRAPHY.weight.bold,
+    color: Theme.COLORS.textMain,
   },
   tagline: {
-    fontSize: 12,
-    color: '#666',
+    fontSize: Theme.TYPOGRAPHY.size.caption,
+    color: Theme.COLORS.gray600,
     marginTop: 2,
-    marginBottom: 8,
+    marginBottom: Theme.SPACING.sm,
   },
   cta: {
     backgroundColor: '#856404',
-    paddingHorizontal: 12,
-    paddingVertical: 4,
-    borderRadius: 4,
+    paddingHorizontal: Theme.SPACING.md,
+    paddingVertical: Theme.SPACING.xs,
+    borderRadius: Theme.RADII.sm,
     alignSelf: 'flex-start',
   },
   ctaText: {
-    color: '#fff',
-    fontSize: 12,
-    fontWeight: 'bold',
+    color: Theme.COLORS.white,
+    fontSize: Theme.TYPOGRAPHY.size.caption,
+    fontWeight: Theme.TYPOGRAPHY.weight.bold,
   },
 });
 

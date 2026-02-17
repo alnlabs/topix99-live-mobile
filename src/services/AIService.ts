@@ -13,7 +13,7 @@ export const summarizeContent = async ({ content, maxLength = 150 }: AISummaryRe
   return content.substring(0, maxLength) + '... [AI Summary]';
 };
 
-export const getSmartTrendingScore = async (postId: string) => {
+export const getSmartTrendingScore = async (_postId: string) => {
   // Simulate calculation delay
   await new Promise(resolve => setTimeout(() => resolve({ success: true }), 500));
   return Math.random() * 100;

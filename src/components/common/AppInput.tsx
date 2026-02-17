@@ -9,6 +9,7 @@ import {
   Animated
 } from 'react-native';
 import Typography from '../Typography';
+import Theme from '../../theme/Theme';
 
 interface AppInputProps extends TextInputProps {
   label?: string;
@@ -55,13 +56,13 @@ const AppInput: React.FC<AppInputProps> = ({
 
   const borderColor = focusAnim.interpolate({
     inputRange: [0, 1],
-    outputRange: [error ? '#FF3B30' : '#E5E5E5', '#007AFF'],
+    outputRange: [error ? Theme.COLORS.danger : Theme.COLORS.border, Theme.COLORS.primary],
   });
 
   return (
     <View style={[styles.container, containerStyle]}>
       {label && (
-        <Typography variant="caption" style={styles.label} color={isFocused ? '#007AFF' : '#666'}>
+        <Typography variant="caption" style={styles.label} color={isFocused ? Theme.COLORS.primary : Theme.COLORS.textSecondary}>
           {label}
         </Typography>
       )}
@@ -80,14 +81,14 @@ const AppInput: React.FC<AppInputProps> = ({
           style={[styles.input, inputStyle]}
           onFocus={handleFocus}
           onBlur={handleBlur}
-          placeholderTextColor="#999"
+          placeholderTextColor={Theme.COLORS.placeholder}
         />
 
         {rightIcon && <View style={styles.rightIcon}>{rightIcon}</View>}
       </Animated.View>
 
       {error && (
-        <Typography variant="caption" color="#FF3B30" style={styles.errorText}>
+        <Typography variant="caption" color={Theme.COLORS.danger} style={styles.errorText}>
           {error}
         </Typography>
       )}
@@ -97,44 +98,41 @@ const AppInput: React.FC<AppInputProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    marginBottom: 16,
+    marginBottom: Theme.SPACING.lg,
     width: '100%',
   },
   label: {
-    marginBottom: 6,
-    fontWeight: '600',
+    marginBottom: Theme.SPACING.xs + 2,
+    fontWeight: Theme.TYPOGRAPHY.weight.medium,
   },
   inputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     height: 54,
-    borderRadius: 12,
+    borderRadius: Theme.RADII.lg,
     borderWidth: 1.5,
-    backgroundColor: '#fff',
-    paddingHorizontal: 12,
+    backgroundColor: Theme.COLORS.white,
+    paddingHorizontal: Theme.SPACING.md,
   },
   inputFocused: {
-    shadowColor: '#007AFF',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 2,
+    ...Theme.SHADOWS.small,
+    shadowColor: Theme.COLORS.primary,
   },
   input: {
     flex: 1,
     height: '100%',
-    color: '#000',
-    fontSize: 16,
-    fontFamily: 'Inter-Regular', // Consistent with our typography
+    color: Theme.COLORS.textMain,
+    fontSize: Theme.TYPOGRAPHY.size.body,
+    fontFamily: Theme.TYPOGRAPHY.fontFamily.body,
   },
   leftIcon: {
-    marginRight: 10,
+    marginRight: Theme.SPACING.sm + 2,
   },
   rightIcon: {
-    marginLeft: 10,
+    marginLeft: Theme.SPACING.sm + 2,
   },
   errorText: {
-    marginTop: 4,
+    marginTop: Theme.SPACING.xs,
   },
 });
 

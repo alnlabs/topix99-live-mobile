@@ -9,7 +9,7 @@ const LoginScreen = ({ navigation }: any) => {
 
   const handleLogin = (isAdmin = false) => {
     login({ id: '1', name: isAdmin ? 'Admin User' : 'Test User' }, isAdmin);
-    navigation.navigate('Feed');
+    // Navigation will automatically switch to Main screen when isAuthenticated becomes true
   };
 
   return (
@@ -31,6 +31,13 @@ const LoginScreen = ({ navigation }: any) => {
           onPress={() => handleLogin(true)}
         >
           <Typography variant="button">Login as Admin</Typography>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={styles.guestButton}
+          onPress={() => navigation.goBack()}
+        >
+          <Typography variant="body" style={styles.guestButtonText}>Continue as Guest</Typography>
         </TouchableOpacity>
       </View>
     </SafeAreaView>
@@ -70,6 +77,14 @@ const styles = StyleSheet.create({
   buttonText: {
     color: '#fff',
     fontWeight: '600',
+  },
+  guestButton: {
+    marginTop: 20,
+    padding: 10,
+  },
+  guestButtonText: {
+    color: '#007AFF',
+    fontWeight: '500',
   },
 });
 

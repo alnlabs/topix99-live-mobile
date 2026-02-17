@@ -1,5 +1,3 @@
-import axios from 'axios';
-
 // Mock data until backend is ready
 const MOCK_POSTS = [
   {
@@ -30,7 +28,7 @@ const MOCK_POSTS = [
   },
 ];
 
-export const getPosts = async (params?: { lat?: number; lng?: number; radius?: number }) => {
+export const getPosts = async (_params?: { lat?: number; lng?: number; radius?: number }) => {
   // Simulate API delay
   await new Promise(resolve => setTimeout(() => resolve(MOCK_POSTS), 1000));
   return MOCK_POSTS;
